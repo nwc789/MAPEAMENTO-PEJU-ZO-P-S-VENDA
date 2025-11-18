@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Verificador de Vendas ML ⚡",
+  "version": "3.3.0",
+  "description": "Verifica vendas do Mercado Livre com verificação de faturamento + exportação XLSX",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.mercadolivre.com.br/*",
+    "https://myaccount.mercadolivre.com.br/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.mercadolivre.com.br/vendas/*/detalhe*"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://myaccount.mercadolivre.com.br/billing/cnc/detail/charges*"],
+      "js": ["scripts/content-billing.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  }
+}
